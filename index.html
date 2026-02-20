@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Age Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2 class="red">Age Calculator</h2>
+
+<h3 class="hii">Date of Birth</h3>
+
+<select id="month"></select>
+<select id="day"></select>
+<select id="year"></select>
+
+<br><br>
+<button onclick="calculateAge()">Calculate</button>
+
+<h3>Result:</h3>
+<div id="result"></div>
+
+<script>
+
+// Month Names
+const months = [
+    "January","February","March","April","May","June",
+    "July","August","September","October","November","December"
+];
+
+// Fill Month Dropdown
+const monthSelect = document.getElementById("month");
+months.forEach((m, index) => {
+    let option = document.createElement("option");
+    option.value = index;
+    option.text = m;
+    monthSelect.add(option);
+});
+
+// Fill Day Dropdown
+const daySelect = document.getElementById("day");
+for (let i = 1; i <= 31; i++) {
+    let option = document.createElement("option");
+    option.value = i;
+    option.text = i;
+    daySelect.add(option);
+}
+
+// Fill Year Dropdown (1900 → Current Year)
+const yearSelect = document.getElementById("year");
+const currentYear = new Date().getFullYear();
+
+for (let y = currentYear; y >= 1900; y--) {
+    let option = document.createElement("option");
+    option.value = y;
+    option.text = y;
+    yearSelect.add(option);
+}
+
+function calculateAge() {
+
+    const day = parseInt(daySelect.value);
+    const month = parseInt(monthSelect.value);
+    const year = parseInt(yearSelect.value);
+
+    const birthDate = new Date(year, month, day);
+    const today = new Date();
+
+    if (birthDate > today) {
+        alert("Invalid Date of Birth");
+        return;
+    }
+
+    // Format dates nicely
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    const bornOn = birthDate.toLocaleDateString(undefined, options);
+    const ageOn = today.toLocaleDateString(undefined, options);
+
+    // Years, Months, Days
+    let years = today.getFullYear() - birthDate.getFullYear();
+    let monthsDiff = today.getMonth() - birthDate.getMonth();
+    let daysDiff = today.getDate() - birthDate.getDate();
+
+    if (daysDiff < 0) {
+        monthsDiff--;
+        const lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+        daysDiff += lastMonth.getDate();
+    }
+
+    if (monthsDiff < 0) {
+        years--;
+        monthsDiff += 12;
+    }
+
+    // Total calculations
+    const diff = today - birthDate;
+    const totalDays = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const totalWeeks = Math.floor(totalDays / 7);
+    const remainingWeekDays = totalDays % 7;
+    const totalMonths = years * 12 + monthsDiff;
+    const decimalYears = (totalDays / 365.25).toFixed(3);
+
+    document.getElementById("result").innerHTML =
+    "<b>Born on:</b> " + bornOn + "<br><br>" +
+    "<b>Age on:</b> " + ageOn + "<br><br>" +
+    "<b>Age in different time units:</b><br><br>" +
+    "<div class='years'>= " + decimalYears + " years</div>" +
+    "<div class='ymd'>= " + years + " years " + monthsDiff + " months " + daysDiff + " days</div>" +
+    "<div class='months'>= " + totalMonths + " months " + daysDiff + " days</div>" +
+    "<div class='weeks'>= " + totalWeeks + " weeks " + remainingWeekDays + " days</div>" +
+    "<div class='days'>= " + totalDays.toLocaleString() + " days</div>";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Gradient Background */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #4e73df, #1cc88a);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+}
+
+/* Main Title */
+.red {
+    font-size: 36px;
+    color: white;
+    margin-bottom: 15px;
+    text-shadow: 2px 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Subtitle */
+.hii {
+    font-size: 18px;
+    color: white;
+    margin-bottom: 15px;
+}
+
+/* Dropdown Styling */
+select {
+    padding: 10px 15px;
+    margin: 5px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+select:hover {
+    transform: translateY(-2px);
+}
+
+/* Button Styling */
+button {
+    padding: 10px 25px;
+    background: white;
+    color: #4e73df;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+button:hover {
+    background: #4e73df;
+    color: white;
+    transform: scale(1.05);
+}
+
+#result {
+    margin-top: 25px;
+    width: 95%;
+    max-width: 650px;
+    background: linear-gradient(135deg, #ffffff, #f8f9fc);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    line-height: 1.8;
+    font-size: 16px;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Born On & Age On */
+#result b {
+    color: #4e73df;
+}
+
+/* Make all numbers stylish */
+#result span {
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+/* Different colors for each line */
+#result .years { color: #e74a3b; }
+#result .ymd { color: #1cc88a; }
+#result .months { color: #36b9cc; }
+#result .weeks { color: #f6c23e; }
+#result .days { color: #6f42c1; }
+
+/* Hover effect */
+#result:hover {
+    transform: translateY(-3px);
+    transition: 0.3s ease;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .red {
+        font-size: 26px;
+    }
+
+    select {
+        width: 90%;
+        margin: 5px auto;
+        display: block;
+    }
+
+    button {
+        width: 90%;
+    }
+}
